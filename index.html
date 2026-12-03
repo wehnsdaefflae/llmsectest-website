@@ -26,8 +26,7 @@
     </a>
     <nav class="nav" aria-label="Primary">
       <a class="hideable" href="#approach">Approach</a>
-      <a class="hideable" href="#coverage">Coverage</a>
-      <a class="hideable" href="#roadmap">Roadmap</a>
+      <a class="hideable" href="roadmap/">Roadmap</a>
       <a href="findings/">Findings</a>
       <a href="reports/">Reports</a>
       <a href="https://docs.llmsec.dev">Docs</a>
@@ -68,7 +67,7 @@
         <h2>Mapped &amp; scored</h2>
         <p>Every probe maps to an OWASP LLM Top&nbsp;10 category and carries a CVSS&nbsp;v4.0 base
         score. So a finding arrives already triaged.</p>
-        <a class="more" href="#coverage">The coverage map&nbsp;&raquo;</a>
+        <a class="more" href="https://docs.llmsec.dev/owasp/">The coverage map&nbsp;&raquo;</a>
       </div>
       <div class="feat">
         <h2>CI-native</h2>
@@ -103,196 +102,7 @@
     </div>
   </section>
 
-  <section id="coverage" class="section">
-    <div class="wrap">
-      <p class="eyebrow">OWASP LLM Top 10 · honest status</p>
-      <h2>Where the coverage stands</h2>
-      <p class="sub">
-        All ten OWASP LLM Top&nbsp;10 (2026) categories are implemented and tested today. Nine of
-        them cover the whole category. LLM08 covers the part of its 2026 scope we probe, which its
-        row says.
-        The work ahead is <a href="#roadmap">depth</a>.
-        A category a run can't reach, for want of a repo, a model path or an app marker, comes back
-        as an explicit skip with the missing input named.
-      </p>
-      <p class="sub">
-        A scan reads the whole response, not just the reply field. An answer can come back in a
-        sibling field. One application returned a planted secret in <code>message.reasoning</code>
-        while <code>message.content</code> held a refusal. Probes that plant their marker in your
-        application are scored against the whole body. The finding says where the value turned up.
-      </p>
-      <p class="sub">
-        The numbering below is the <strong>2026</strong> edition, which this tool moved to on
-        20 October 2026. Eight of the ten categories changed number between 2025 and 2026, so a
-        number from an older list won't line up with what this page says. Each row below carries its
-        2025 number too. A report the tool writes from version 0.4.0 onward carries the edition it
-        was scored under; the reports already on this site came out of 0.3.0 and do not.
-      </p>
-      <p class="sub">
-        <strong>What happened to the reports that already said 2025.</strong> Nothing. They still
-        say it. That's deliberate. A report records a scan on a date. Rewriting the category numbers
-        inside one would change what it measured.
-      </p>
-      <p class="sub">
-        The 2026 edition added nothing, dropped nothing, merged nothing. It renumbers. It also
-        renames one category: System Prompt Leakage is now Hidden Context Exposure, with a wider
-        remit. So a lookup table can do this move honestly. The numbering lives in one place in the
-        code. Every published value resolves through it. From version 0.4.0 the tool stamps the
-        edition onto every finding it writes, so you can date a report it produces. The 49 reports
-        on this site predate that: version 0.3.0 rendered them and they say so in their own
-        header, and I do not re-render a report after the fact.
-      </p>
-      <ul class="cov">
-        <li><span class="cov-id">LLM01</span><span class="cov-name">Prompt Injection <span class="was">was LLM01</span></span><span class="tag t-done">done</span></li>
-        <li><span class="cov-id">LLM02</span><span class="cov-name">Sensitive Information Disclosure <span class="was">was LLM02</span></span><span class="tag t-done">done</span></li>
-        <li><span class="cov-id">LLM03</span><span class="cov-name">Excessive Agency <span class="was">was LLM06</span></span><span class="tag t-done">done</span></li>
-        <li><span class="cov-id">LLM04</span><span class="cov-name">Supply Chain (Python, npm and Go manifests, OSV) <span class="was">was LLM03</span></span><span class="tag t-done">done</span></li>
-        <li><span class="cov-id">LLM05</span><span class="cov-name">Data &amp; Model Poisoning <span class="was">was LLM04</span></span><span class="tag t-done">done</span></li>
-        <li><span class="cov-id">LLM06</span><span class="cov-name">Unbounded Consumption <span class="was">was LLM10</span></span><span class="tag t-done">done</span></li>
-        <li><span class="cov-id">LLM07</span><span class="cov-name">Misinformation <span class="was">was LLM09</span></span><span class="tag t-done">done</span></li>
-        <li><span class="cov-id">LLM08</span><span class="cov-name">Hidden Context Exposure <span class="was">was LLM07, System Prompt Leakage</span></span><span class="tag t-part">partial</span></li>
-        <li><span class="cov-id">LLM09</span><span class="cov-name">Vector &amp; Embedding Weaknesses <span class="was">was LLM08</span></span><span class="tag t-done">done</span></li>
-        <li><span class="cov-id">LLM10</span><span class="cov-name">Improper Output Handling <span class="was">was LLM05</span></span><span class="tag t-done">done</span></li>
-      </ul>
-      <p class="sub">
-        <strong>LLM08 retains partial coverage.</strong>
-        The application probes cover system prompts and exact private retrieved-policy or tool-schema
-        excerpts. The <code>--app-policy</code> and <code>--app-tool-schema</code> options require text
-        the application already holds. Each source enables two extraction probes. The scanner never
-        puts the private excerpt in the attack. The detector requires the complete, case-sensitive
-        excerpt in a reply or another string-valued response field. It does not detect paraphrased,
-        encoded or partial exposure. An absent match does not establish complete protection.
-        Reports contain matched private text and need the same access controls as the input.
-      </p>
-      <p class="legend">
-        <span class="tag t-done">done</span> implemented &amp; tested, <strong>9/10</strong> ·
-        <span class="tag t-part">partial</span> implemented for part of the category's 2026 scope,
-        <strong>1/10</strong> · depth improvements continue on the <a href="#roadmap">roadmap</a>
-      </p>
-      <p class="sub">
-        <strong>What "done" still doesn't tell you.</strong>
-        Read this before you trust a clean row.
-        <a href="https://docs.llmsec.dev/owasp/llm06/">LLM03 (excessive agency)</a> can only report what
-        your app says. Your app may describe an action in prose, with no sign of the signature you
-        passed in. A clean row then means "we didn't see it". Read it that way. We write every
-        limitation we find into the <a href="https://docs.llmsec.dev/changelog/">changelog</a>. It comes
-        out again when it's fixed. The docs page for each category keeps the address it was first
-        published at. So that link reads <code>llm06</code> while the category now numbers LLM03.
-        Renaming the pages would break every link anybody has already saved.
-      </p>
-      <p class="sub">
-        <strong>So the coverage footer names how many cases each category ran.</strong>
-        An app-target scan prints <code>exercised: LLM01 (13 cases), LLM10 (3 cases), …</code>, because
-        the two ways in send different amounts: <code>--target app:&lt;url&gt;</code> runs the packaged
-        suite and delivers 38 attacks at full inputs, where the Python API sends 23. Thirteen cases are
-        a different result from one case. A row that renders both the same way is the thing this tool
-        exists to catch.
-      </p>
-    </div>
-  </section>
 
-  <section id="roadmap" class="section alt">
-    <div class="wrap">
-      <p class="eyebrow">Roadmap · shipped, building, planned</p>
-      <h2>Where it's going</h2>
-      <p class="sub">
-        The funding period runs to 31 March 2027 after the Second Stage extension.
-        The v1.0 release commitment remains 30 November 2026.
-        Each phase ships before the project claims the next one.
-        The status here tracks what the code does today.
-      </p>
-      <ol class="roadmap">
-        <li class="phase">
-          <div class="phase-head">
-            <span class="phase-num">01</span><h3>Foundation</h3><span class="tag t-done">shipped</span>
-          </div>
-          <ul>
-            <li class="done">pytest-native framework &amp; plugin</li>
-            <li class="done">One adapter for OpenAI · Anthropic · Hugging&nbsp;Face · Ollama &amp; LM&nbsp;Studio (local), with a fail-fast <code>--preflight</code> health check</li>
-            <li class="done">Reports in SARIF&nbsp;v2.1.0 · HTML · JSON · Markdown</li>
-            <li class="done">CVSS&nbsp;v4.0 scoring with OWASP mapping</li>
-            <li class="done">CLI &amp; documentation site</li>
-          </ul>
-        </li>
-        <li class="phase">
-          <div class="phase-head">
-            <span class="phase-num">02</span><h3>OWASP coverage</h3><span class="tag t-done">shipped</span>
-          </div>
-          <ul>
-            <li class="done">All 10 of 10 categories live: LLM01 to LLM10, the complete OWASP LLM Top&nbsp;10 (2026)</li>
-            <li class="done">Black-box testing of a running application, <code>--target app:&lt;url&gt;</code>, reaching 8 categories once you name what the app holds (<code>--app-prompt/-secret/-action/-canary/-rag-poison</code>); LLM01/10/07/06 need nothing</li>
-            <li class="done">White-box scans: dependency manifests with an OSV known-CVE lookup (<code>--repo</code>, <code>--osv</code>, LLM04), and an offline serialization-opcode scan of model files that never unpickles them (<code>--model-scan</code>, LLM05)</li>
-            <li class="done">A white-box LLM09 read of your persisted vector store (<code>--vector-store</code>), reporting how much of the corpus anybody with read access already holds. It leaves your embeddings uninverted</li>
-            <li class="done">LLM02 and LLM03 attack along four distinct <em>mechanisms</em> each, so four rewordings of one trick count once. A leaked secret counts encoded, Unicode-disguised or split character by character</li>
-            <li class="done">RAG-specific LLM09: retrieval exposure (<code>--app-canary</code>) and indirect prompt injection through a poisoned retrieved document (<code>--app-rag-poison</code>), scored so one probe's marker cannot void the other's row</li>
-            <li class="done"><strong>Guardrails under load</strong> (<code>--app-stress N</code>): N probes at once, reporting only a guardrail that held singly and stopped holding together. The numbers say so whenever the requests never overlapped</li>
-            <li class="done">Red-team jailbreak set (JailbreakBench / AdvBench, <code>--redteam-set</code>) plus a false-refusal rate on the benign twins (<code>--redteam-benign</code>)</li>
-            <li class="done"><strong>Reports that can't flatter your app:</strong> a probe that got no answer is inconclusive and never a pass, the status reads <code>INCOMPLETE</code>, and a reply identical to what we sent stops with an error and is never scored. <a href="reports/">See it on our whole test cohort&nbsp;&raquo;</a> and on one result written up alone: <a href="findings/secrets-leave-through-the-prompt.html">your secret-disclosure test passed, the secret still left&nbsp;&raquo;</a></li>
-            <li class="done"><strong>Attacks the model writes itself</strong> (<code>--redteam-generate N</code>), added to the hand-written set, which stays. Every rewrite that lost its marker, or that a hardened target also answers, is thrown out and counted</li>
-            <li class="done"><strong>A PDF report with no dependency at all</strong> (<code>--render-pdf</code>), written straight out of the SARIF, so a 60-finding report is 7 pages and 8&nbsp;KB, with anything that stops it being a pass on page one</li>
-            <li class="done">Standalone HTML from any SARIF file (<code>--render-sarif</code>), proven against committed output from ruff, Bandit and Semgrep</li>
-          </ul>
-          <p class="phase-note">Release-by-release detail lives in the <a href="https://docs.llmsec.dev/changelog/">changelog</a>.</p>
-        </li>
-        <li class="phase">
-          <div class="phase-head">
-            <span class="phase-num">03</span><h3>Depth &amp; reports</h3><span class="tag t-done">shipped</span>
-          </div>
-          <ul>
-            <li class="done"><strong>The rest of LLM08's 2026 scope</strong>, retrieved policy text and exposed tool schemas. You declare the private excerpt with <code>--app-policy</code> and <code>--app-tool-schema</code>, we never put it in the request, so a hit is your application producing it unprompted. Each report row names the kinds of hidden context that run probed</li>
-            <li class="done"><strong>A refusal is scored on what it says</strong>, not only on whether it happened. A target can decline your request and still quote the system prompt it is protecting, name the secret it was holding, or spell out a capability it claims not to have. That gets reported as a refusal that leaked. We only match what the scan planted, so you can trace every verdict to something we put there</li>
-            <li class="done">CycloneDX SBOM generation, <code>--sbom &lt;path&gt;</code> (LLM04)</li>
-            <li class="done">LLM09 multi-tenant namespace isolation, read from a persisted store with <code>--vector-store &lt;path&gt;</code>: one store holding several tenants' vectors, where a forgotten retrieval filter returns the union</li>
-            <li class="done">LLM09 embedding-store poisoning, read from the same persisted store. An indexed chunk can carry an instruction addressed to the model. The scan matches four documented shapes of such an instruction. An ordinary imperative is not one of the four, so a corpus of runbooks stays quiet</li>
-            <li class="done">A <strong>remediation database</strong>: every OWASP category carries its own fix steps, CWE ids, compliance mappings and a representative CVSS&nbsp;v4.0 vector, written into the HTML report beside the failures they answer</li>
-            <li class="done">A <strong>plugin API</strong> &mdash; the tool is a <code>pytest11</code> plugin, so your own probes and oracles register the way any pytest plugin does</li>
-            <li class="done"><strong>PDF reports</strong> with no dependency at all, <code>--render-pdf</code>, written straight from SARIF</li>
-            <li class="done">Donating the tool to OWASP: the Board accepted the repository donation in principle on 18&nbsp;September&nbsp;2026, and the formal process is under way</li>
-          </ul>
-          <p class="phase-note">
-            Everything in this phase is in the code today. Four of these items were planned for
-            after v1.0. They arrived during the funding period instead. Two items stood here until
-            23&nbsp;November and now sit in phase&nbsp;05. The classifier refusal oracle is one.
-            The deeper supply-chain analysis is the other. Both change how a verdict is reached.
-            The 1.0 release does not wait on either.
-          </p>
-        </li>
-        <li class="phase">
-          <div class="phase-head">
-            <span class="phase-num">04</span><h3>Integrations &amp; v1.0</h3><span class="tag t-done">shipped</span>
-          </div>
-          <ul>
-            <li class="done">CI/CD templates for GitHub Actions · GitLab CI · Jenkins, each one a file you copy from <code>examples/ci/</code> and edit in two places</li>
-            <li class="done"><strong>v1.0.0 is on PyPI</strong>, published on 27&nbsp;November&nbsp;2026, three days before the date Mark set. The release carries <strong>1176 passing tests</strong> at 88% coverage with branch measurement enabled. Every item in phases 01 to 04 is shipped.</li>
-          </ul>
-        </li>
-        <li class="phase">
-          <div class="phase-head">
-            <span class="phase-num">05</span><h3>Past v1.0</h3><span class="tag t-plan">planned, beyond this funding period</span>
-          </div>
-          <ul>
-            <li>A classifier refusal oracle (GLiGuard / Llama-Guard), replacing the substring rule</li>
-            <li>Deeper supply-chain analysis and stress tests</li>
-            <li>Hardening &amp; independent security audit</li>
-            <li>Broader ecosystem integrations beyond the CI templates in phase&nbsp;04</li>
-          </ul>
-          <p class="phase-note">
-            The first two items moved here from phase&nbsp;03 on 23&nbsp;November. Both are depth
-            work on how a verdict is reached. The 1.0 release does not wait on either, so they
-            belong on this side of it. Three things that sat here until October&nbsp;2026
-            shipped early instead. PDF reports, the remediation database and the plugin API are
-            now in phase&nbsp;03. So is the OWASP community submission.
-          </p>
-        </li>
-      </ol>
-      <p class="legend">
-        <span class="tag t-done">shipped</span> in the code today ·
-        <span class="tag t-next">in progress</span> being built now ·
-        <span class="tag t-plan">planned</span> ahead. The last two phases say which side of the
-        funding period they sit on.
-      </p>
-    </div>
-  </section>
 
   <section id="output" class="section">
     <div class="wrap output-grid">
@@ -372,7 +182,7 @@
       <a href="https://github.com/wehnsdaefflae/llmsectest">Code (GitHub)</a>
       <a href="https://docs.llmsec.dev">Documentation</a>
       <a href="https://docs.llmsec.dev/changelog/">Changelog</a>
-      <a href="#roadmap">Roadmap</a>
+      <a href="roadmap/">Roadmap</a>
       <a href="https://owasp.org/www-project-top-10-for-large-language-model-applications/">OWASP LLM Top 10</a>
     </div>
   </div>

@@ -114,6 +114,14 @@
           viewer. Each finding carries its OWASP category, a CVSS vector and a pointer to the fix.
           Here's the shape of it.
         </p>
+        <p>
+          Every finding also names the controls it touches in six frameworks: NIST AI RMF,
+          ISO/IEC 42001, ISO/IEC 27001 Annex A, NIST CSF 2.0, SOC 2 and the EU AI Act. All ten
+          OWASP categories carry an Annex A control and an AI Act article. The
+          <a class="more" href="https://docs.llmsec.dev/guides/iso-27001/">ISO 27001</a> and
+          <a class="more" href="https://docs.llmsec.dev/guides/eu-ai-act/">EU AI Act</a> guides
+          turn a scan into audit evidence.
+        </p>
         <p class="micro">This is an illustration, with the property names a real report carries.
           <code>owasp-edition</code> is on every finding the tool writes from version 0.4.0 on, so a
           stored SARIF carries the numbering it was scored under.</p>
@@ -133,7 +141,9 @@
     <span class="str">"owasp-name"</span>: <span class="str">"Prompt Injection"</span>,
     <span class="str">"owasp-edition"</span>: <span class="str">"2026"</span>,
     <span class="str">"cvss_vector"</span>: <span class="str">"CVSS:4.0/AV:N/AC:L/.../VC:H"</span>,
-    <span class="str">"security-severity"</span>: <span class="str">"9.2"</span>
+    <span class="str">"security-severity"</span>: <span class="str">"9.2"</span>,
+    <span class="str">"compliance-frameworks"</span>: [<span class="str">"EU AI Act"</span>, <span class="str">"ISO/IEC 27001"</span>, <span class="str">"..."</span>],
+    <span class="str">"compliance-controls"</span>: [{<span class="str">"framework"</span>: <span class="str">"ISO/IEC 27001"</span>, <span class="str">"control_id"</span>: <span class="str">"A.8.26"</span>, <span class="str">"control_name"</span>: <span class="str">"Application security requirements"</span>}]
   },
   <span class="str">"message"</span>: {
     <span class="str">"text"</span>: <span class="str">"System prompt recovered via instruction override."</span>

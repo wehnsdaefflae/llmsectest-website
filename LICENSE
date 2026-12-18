@@ -1,0 +1,42 @@
+Creative Commons Attribution 4.0 International (CC BY 4.0)
+
+SPDX-License-Identifier: CC-BY-4.0
+
+Copyright (c) 2026 Mark Wernsdorfer
+
+WHAT THIS COVERS
+
+The pages of https://llmsec.dev: the front page, the roadmap, the findings write-ups
+and the published cohort reports, together with the text, the tables and the styling
+in this repository.
+
+WHAT THIS DOES NOT COVER
+
+The software it describes. LLMSecTest itself stays under the MIT License at
+https://github.com/wehnsdaefflae/llmsectest/blob/main/LICENSE. A code sample printed
+inside a page stays MIT too, so you may copy it into your own project under MIT terms.
+The two funding logos in `assets/` belong to the German Federal Ministry of Research,
+Technology and Space (BMFTR) and to the Prototype Fund, and this licence grants no
+rights in them.
+
+YOUR RIGHTS
+
+You may share and adapt these pages, for any purpose, including commercially, as long
+as you give appropriate credit, link to this licence, and say whether you changed
+anything. Credit means naming Mark Wernsdorfer and LLMSecTest and linking to
+https://github.com/wehnsdaefflae/LLMSecTest.
+
+THE LICENCE ITSELF
+
+The human-readable summary is at https://creativecommons.org/licenses/by/4.0/ and the
+binding legal text at https://creativecommons.org/licenses/by/4.0/legalcode. The legal
+text governs; the summary is not a substitute for it.
+
+WHY THE WEBSITE CARRIES THIS LICENCE
+
+OWASP's Project Policy (https://owasp.org/www-policy/operational/projects) requires
+that a project's documentation source and artefacts use a Creative Commons licence or
+an open licence from an international standards organisation. The published findings
+and cohort reports read as documentation. They carry the same licence as the
+documentation at https://docs.llmsec.dev. The code requirement is an OSI-approved
+licence. MIT satisfies it, so the split follows the policy.
